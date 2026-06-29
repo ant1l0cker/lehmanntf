@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROD BY LEHMANN — Trap · Trapsoul · RNB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --accent: #caff00;
+    --accent2: #a8d600;
+    --text: #f0f0f0;
+    --muted: #666;
+    --border: #222;
+    --white: #ffffff;
+  }
+
+  .theme-red {
+    --accent: #ff2d55;
+    --accent2: #cc1a3f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: --accent 0.4s;
+  }
+
+  /* THEME TOGGLE */
+  .theme-toggle {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .theme-toggle button {
+    width: 12px;
+    height: 48px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .theme-toggle button:hover { transform: scaleX(1.5); }
+  .btn-green { background: #caff00; }
+  .btn-red { background: #ff2d55; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    mix-blend-mode: normal;
+  }
+
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--accent); }
+
+  .nav-book {
+    background: var(--accent);
+    color: #000 !important;
+    padding: 10px 20px;
+    font-weight: 700 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-book:hover {
+    background: var(--accent2) !important;
+    transform: translateY(-2px);
+    color: #000 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: #0a0a0a;
+    overflow: hidden;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+    filter: grayscale(80%) contrast(1.1);
+    z-index: 0;
+  }
+
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.6s ease-in-out;
+    filter: grayscale(90%) contrast(1.05) brightness(0.5);
+  }
+
+  .hero-slide.active { opacity: 0.35; }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.2) 40%, rgba(10,10,10,0.75) 100%),
+      linear-gradient(90deg, rgba(10,10,10,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(202,255,0,0.05) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  .grain {
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    animation: grain 0.4s steps(1) infinite;
+  }
+
+  @keyframes grain {
+    0%,100% { transform: translate(0,0); }
+    10% { transform: translate(-2%,-3%); }
+    20% { transform: translate(3%,2%); }
+    30% { transform: translate(-1%,4%); }
+    40% { transform: translate(4%,-1%); }
+    50% { transform: translate(-3%,3%); }
+    60% { transform: translate(2%,-2%); }
+    70% { transform: translate(-4%,1%); }
+    80% { transform: translate(3%,-3%); }
+    90% { transform: translate(-2%,2%); }
+  }
+
+  .hero-arrow {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    height: 520px;
+    opacity: 0.12;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero-title .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 16px 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-3px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    padding: 16px 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 20s linear infinite;
+    gap: 0;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: #000;
+    padding: 0 32px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+
+  /* BEATS SECTION */
+  #beats { background: var(--bg); }
+
+  /* YOUTUBE BEAT CATALOG BUTTON */
+  .yt-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .yt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: #111;
+    border: 1px solid #333;
+    padding: 24px 36px;
+    text-decoration: none;
+    cursor: pointer;
+    max-width: 560px;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .yt-btn::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: #ff0000;
+    transition: width 0.3s;
+  }
+
+  .yt-btn:hover {
+    border-color: #ff0000;
+    background: #160000;
+    transform: translateY(-4px);
+  }
+
+  .yt-btn:hover::before { width: 8px; }
+
+  .yt-btn-icon {
+    width: 52px;
+    height: 52px;
+    background: #ff0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .yt-btn:hover .yt-btn-icon { transform: scale(1.08); }
+
+  .yt-btn-icon svg {
+    width: 26px;
+    height: 26px;
+    color: #fff;
+  }
+
+  .yt-btn-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .yt-btn-top {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .yt-btn-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .yt-btn-arrow {
+    font-size: 24px;
+    color: #ff0000;
+    font-weight: 300;
+    transition: transform 0.2s;
+  }
+
+  .yt-btn:hover .yt-btn-arrow { transform: translate(4px, -4px); }
+
+  .yt-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .yt-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .yt-meta-icon { font-size: 16px; }
+
+  /* SERVICES / BOOKING */
+  #sessions { background: var(--bg2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .service-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .service-card:hover { border-color: var(--accent); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--bg3);
+    position: absolute;
+    right: 24px;
+    top: 16px;
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num { color: rgba(202,255,0,0.07); }
+
+  /* graffiti-style logos instead of emojis */
+  .service-icon {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+    display: block;
+    color: var(--accent);
+    text-transform: uppercase;
+    transform: rotate(-2deg) scaleX(1.1);
+    opacity: 0.7;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    font-weight: 400;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .service-price-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    margin-bottom: 28px;
+  }
+
+  /* PRICING TABLE */
+  #pricing { background: var(--bg); }
+
+  .pricing-table {
+    margin-top: 60px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .pricing-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pricing-row:last-child { border-bottom: none; }
+
+  .pricing-row.header {
+    background: var(--bg3);
+  }
+
+  .pricing-cell {
+    padding: 20px 28px;
+    font-size: 13px;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+  }
+
+  .pricing-cell:last-child { border-right: none; }
+
+  .pricing-row.header .pricing-cell {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .pricing-cell.highlight {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .pricing-cell .price-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .about-visual {
+    aspect-ratio: 3/4;
+    background: var(--bg3);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .about-visual-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .big-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(202,255,0,0.08);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: var(--accent);
+    color: #000;
+    padding: 12px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .about-text p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT / BOOKING CTA */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+    padding: 120px 48px;
+  }
+
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .contact-title span { color: var(--accent); }
+
+  .contact-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 60px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 40px;
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .contact-btn.whatsapp {
+    background: var(--accent);
+    color: #000;
+    border: 1px solid var(--accent);
+  }
+
+  .contact-btn.whatsapp:hover {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    transform: translateY(-3px);
+  }
+
+  .contact-btn.instagram {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .contact-btn.instagram:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* SOCIAL FIXED */
+  .social-fixed {
+    position: fixed;
+    left: 24px;
+    bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 997;
+  }
+
+  .social-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    overflow: hidden;
+    max-width: 48px;
+  }
+
+  .social-pill:hover {
+    max-width: 200px;
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: none;
+  }
+
+  .social-icon { font-size: 16px; flex-shrink: 0; }
+  .social-text { white-space: nowrap; opacity: 0; transition: opacity 0.2s 0.1s; }
+  .social-pill:hover .social-text { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav ul { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .hero-stats { gap: 24px; }
+    section { padding: 72px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .pricing-row { grid-template-columns: 1fr 1fr; }
+    .pricing-row.header .pricing-cell:nth-child(n+3),
+    .pricing-row .pricing-cell:nth-child(n+3) { display: none; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    #player { padding: 12px 16px; }
+    .social-fixed { left: 12px; }
+    .beats-grid { grid-template-columns: 1fr; }
+    .contact-title { font-size: 48px; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  audio { display: none; }
+
+  .section-bg-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0;
+    transition: opacity 1s ease;
+    filter: grayscale(100%) brightness(0.3);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .section-bg-img.loaded { opacity: 1; }
+
+  #beats, #sessions, #about, #pricing, #contact {
+    position: relative;
+    overflow: hidden;
+  }
+
+  #beats > *:not(.section-bg-img),
+  #sessions > *:not(.section-bg-img),
+  #about > *:not(.section-bg-img),
+  #pricing > *:not(.section-bg-img),
+  #contact > *:not(.section-bg-img) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-ambient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .about-ambient img {
+    position: absolute;
+    width: 320px;
+    height: 420px;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.15) contrast(1.2);
+    border-radius: 0;
+    pointer-events: none;
+  }
+
+  .about-ambient img:nth-child(1) { right: -60px; top: 60px; opacity: 0.6; }
+  .about-ambient img:nth-child(2) { left: -40px; bottom: 40px; opacity: 0.4; width: 240px; height: 300px; }
+
+  .sessions-strip {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 38%;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .sessions-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.18) contrast(1.1);
+  }
+
+  #contact .section-bg-img {
+    filter: grayscale(100%) brightness(0.15) contrast(1.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- THEME TOGGLE SIDE TABS -->
+<div class="theme-toggle">
+  <button class="btn-green" onclick="setTheme('green')" title="Green Theme"></button>
+  <button class="btn-red" onclick="setTheme('red')" title="Red Theme"></button>
+</div>
+
+<!-- SOCIAL FIXED -->
+<div class="social-fixed">
+  <a href="https://wa.me/254110493736" target="_blank" class="social-pill" title="WhatsApp">
+    <span class="social-icon">💬</span>
+    <span class="social-text">+254 110 493 736</span>
+  </a>
+  <a href="https://instagram.com/lehmanntf" target="_blank" class="social-pill" title="Instagram">
+    <span class="social-icon">📷</span>
+    <span class="social-text">@lehmanntf</span>
+  </a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">PROD BY <span>LEHMANN</span></a>
+  <ul>
+    <li><a href="#beats">Beats ▶</a></li>
+    <li><a href="#sessions">Sessions</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-book">Book Now ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <video class="hero-video" autoplay muted loop playsinline poster="https://images.pexels.com/photos/1626481/pexels-photo-1626481.jpeg?auto=compress&cs=tinysrgb&w=1600">
+      <source src="https://player.vimeo.com/external/434045526.hd.mp4?s=ef0a1f84c08a5090d1e5c90de94e5736&profile_id=175" type="video/mp4">
+    </video>
+    <div class="hero-slides" id="hero-slides">
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/1626481/pexels-photo-1626481.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/164693/pexels-photo-164693.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/1537638/pexels-photo-1537638.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/3756767/pexels-photo-3756767.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/2111015/pexels-photo-2111015.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="grain"></div>
+
+  <svg class="hero-arrow" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 40 L160 40 L160 80 L80 80 L80 160 L40 160 Z" fill="white"/>
+    <path d="M100 100 L160 100 L160 160 L120 160 L120 140 L140 140 L140 120 L100 120 Z" fill="#caff00"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">NAIROBI · KENYA — EST. 2020</div>
+    <h1 class="hero-title">
+      PROD BY<br><span class="accent">LEHMANN</span>
+    </h1>
+    <p class="hero-sub">TRAP · TRAPSOUL · RNB</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Crafting</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Sample Beats</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Session Types</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#beats" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Browse Beats
+      </a>
+      <a href="#contact" class="btn-outline">Book A Session ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker-inner">
+    <span class="ticker-item">PROD BY LEHMANN</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">TRAP BEATS</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">TRAPSOUL</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">RNB</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">NAIROBI · KENYA</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">BOOK YOUR SESSION</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">MP3 FROM KES 1,000</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">WAV FROM KES 3,000</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">PROD BY LEHMANN</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">TRAP BEATS</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">TRAPSOUL</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">RNB</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">NAIROBI · KENYA</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">BOOK YOUR SESSION</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">MP3 FROM KES 1,000</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">WAV FROM KES 3,000</span>
+    <span class="ticker-item">·</span>
+  </div>
+</div>
+
+<!-- BEATS / YOUTUBE SECTION -->
+<section id="beats">
+  <div class="section-bg-img" style="background-image:url('https://images.pexels.com/photos/4571219/pexels-photo-4571219.jpeg?auto=compress&cs=tinysrgb&w=1600');background-attachment:fixed;"></div>
+  <div class="section-label">BEAT CATALOG</div>
+  <h2 class="section-title reveal">HEAR THE<br>BEATS</h2>
+  <p style="color:var(--muted);font-size:14px;max-width:520px;line-height:1.8;margin-bottom:56px;" class="reveal">
+    All my beats — Trap, Trapsoul, and RNB — are posted on YouTube. 
+    Hit the button below to browse the full catalog, preview beats, and find your sound.
+  </p>
+
+  <div class="yt-cta-wrap reveal">
+    <a href="http://www.youtube.com/@lehmanntf" target="_blank" class="yt-btn">
+      <span class="yt-btn-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </span>
+      <span class="yt-btn-label">
+        <span class="yt-btn-top">Watch Beats on YouTube</span>
+        <span class="yt-btn-sub">@lehmanntf · Full Catalog</span>
+      </span>
+      <span class="yt-btn-arrow">↗</span>
+    </a>
+
+    <div class="yt-meta reveal">
+      <div class="yt-meta-item">
+        <span class="yt-meta-icon">🎧</span>
+        Trap · Trapsoul · RNB
+      </div>
+      <div class="yt-meta-item">
+        <span class="yt-meta-icon">🔥</span>
+        New beats posted regularly
+      </div>
+      <div class="yt-meta-item">
+        <span class="yt-meta-icon">💬</span>
+        DM to cop a beat after previewing
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section id="sessions">
+  <div class="section-bg-img" style="background-image:url('https://images.pexels.com/photos/3831629/pexels-photo-3831629.jpeg?auto=compress&cs=tinysrgb&w=1600');"></div>
+  <div class="sessions-strip"><img src="https://images.pexels.com/photos/3756767/pexels-photo-3756767.jpeg?auto=compress&cs=tinysrgb&w=800" alt="studio" loading="lazy"></div>
+  <div class="section-label">RECORDING SESSIONS</div>
+  <h2 class="section-title reveal">BOOK A<br>SESSION</h2>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">// SESSION 01</span>
+      <div class="service-name">Single Session</div>
+      <p class="service-desc">One song, fully produced with your vision. We lock in the vibe, record the vocal, and finish it. Includes beat selection guidance and one revision round.</p>
+      <div class="service-price">KES 1,200</div>
+      <div class="service-price-label">Per Song</div>
+      <a href="https://wa.me/254110493736?text=Hey%20Lehmann%2C%20I%20want%20to%20book%20a%20single%20session%20(1%20song%20-%20KES%201%2C200)" target="_blank" class="btn-primary" style="margin-top:8px;">
+        Book on WhatsApp ↗
+      </a>
+    </div>
+
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">// SESSION 02</span>
+      <div class="service-name">Double Session</div>
+      <p class="service-desc">Two songs, one studio run. Maximise your time — come with ideas, leave with heat. Best value for artists building a body of work or an EP rollout.</p>
+      <div class="service-price">KES 1,800</div>
+      <div class="service-price-label">For 2 Songs</div>
+      <a href="https://wa.me/254110493736?text=Hey%20Lehmann%2C%20I%20want%20to%20book%20a%20double%20session%20(2%20songs%20-%20KES%201%2C800)" target="_blank" class="btn-primary" style="margin-top:8px;">
+        Book on WhatsApp ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-bg-img" style="background-image:url('https://images.pexels.com/photos/1540406/pexels-photo-1540406.jpeg?auto=compress&cs=tinysrgb&w=1600');"></div>
+  <div class="section-label">BEAT LICENSING</div>
+  <h2 class="section-title reveal">PICK YOUR<br>LICENCE</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:0;line-height:1.7;max-width:600px;" class="reveal">
+    All licences come with instant delivery via WhatsApp after payment. Exclusive beats are removed from the catalog once sold.
+  </p>
+
+  <div class="pricing-table reveal" style="margin-top:48px;">
+    <div class="pricing-row header">
+      <div class="pricing-cell">Licence Type</div>
+      <div class="pricing-cell">Price</div>
+      <div class="pricing-cell">Format</div>
+      <div class="pricing-cell">Use Rights</div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell highlight">MP3 Lease</div>
+      <div class="pricing-cell"><span class="price-big">KES 1,000</span></div>
+      <div class="pricing-cell" style="color:var(--muted);">MP3 (320kbps)</div>
+      <div class="pricing-cell" style="color:var(--muted);">Non-commercial, streaming, social</div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell highlight">WAV Licensed Lease</div>
+      <div class="pricing-cell"><span class="price-big">KES 3,000</span></div>
+      <div class="pricing-cell" style="color:var(--muted);">WAV + MP3</div>
+      <div class="pricing-cell" style="color:var(--muted);">Commercial release, distribution</div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell highlight">Exclusive Beat</div>
+      <div class="pricing-cell"><span class="price-big" style="font-size:20px;">KES 5K – 15K</span></div>
+      <div class="pricing-cell" style="color:var(--muted);">WAV + MP3 + Stems</div>
+      <div class="pricing-cell" style="color:var(--muted);">Full ownership, beat removed from catalog</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:48px;">
+    <a href="https://wa.me/254110493736?text=Hey%20Lehmann%2C%20I%27m%20interested%20in%20licensing%20a%20beat" target="_blank" class="btn-primary">
+      Inquire on WhatsApp ↗
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-ambient">
+    <img src="https://images.pexels.com/photos/2111015/pexels-photo-2111015.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy">
+    <img src="https://images.pexels.com/photos/1626481/pexels-photo-1626481.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy">
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">
+        <div class="big-logo">L</div>
+      </div>
+      <div class="about-badge">NAIROBI — KENYA</div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-label">THE PRODUCER</div>
+      <h2>PROD BY<br><span style="color:var(--accent)">LEHMANN</span></h2>
+      <p>
+        I'm Lehmann — a Nairobi-based music producer specialising in Trap, Trapsoul, and RNB. Every beat I make carries a specific emotional frequency; dark melodies, snapping 808s, airy pads, and hard-hitting drums built for artists who want to say something real.
+      </p>
+      <p>
+        With four-plus years behind the boards, I've developed a sound that bridges Nairobi's raw energy with the polished production standards of global RNB and Trap. Whether you're an emerging artist or an established act, I build with your vision in mind.
+      </p>
+      <div class="about-tags">
+        <span class="tag">Trap</span>
+        <span class="tag">Trapsoul</span>
+        <span class="tag">RNB</span>
+        <span class="tag">808s</span>
+        <span class="tag">Melody-first</span>
+        <span class="tag">4+ Years</span>
+        <span class="tag">Nairobi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-bg-img" style="background-image:url('https://images.pexels.com/photos/1537638/pexels-photo-1537638.jpeg?auto=compress&cs=tinysrgb&w=1600');"></div>
+  <div class="section-label" style="justify-content:center;margin-bottom:40px;">REACH OUT</div>
+  <h2 class="contact-title">LET'S<br>MAKE <span>HEAT.</span></h2>
+  <p class="contact-sub">Ready to record or cop a beat? Hit me directly — I'll respond fast. No middleman, no delays.</p>
+  <div class="contact-btns">
+    <a href="https://wa.me/254110493736?text=Hey%20Lehmann%2C%20I%20want%20to%20book%20a%20session%20or%20cop%20a%20beat" target="_blank" class="contact-btn whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp — 0110 493 736
+    </a>
+    <a href="https://instagram.com/lehmanntf" target="_blank" class="contact-btn instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram — @lehmanntf
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PROD BY <span>LEHMANN</span></div>
+  <div class="footer-text">© 2024 Prod by Lehmann. Nairobi, Kenya.</div>
+  <div class="footer-links">
+    <a href="https://wa.me/254110493736" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/lehmanntf" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+function setTheme(t) {
+  document.body.classList.toggle('theme-red', t === 'red');
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ============================================================
+// HERO SLIDESHOW
+// ============================================================
+const slides = document.querySelectorAll('.hero-slide');
+let currentSlide = 0;
+
+if (slides.length) {
+  slides[0].classList.add('active');
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 4500);
+}
+
+// ============================================================
+// SECTION BG IMAGES — lazy fade in
+// ============================================================
+const bgImgs = document.querySelectorAll('.section-bg-img');
+const bgObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('loaded');
+      bgObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05 });
+
+bgImgs.forEach(el => bgObserver.observe(el));
+</script>
+</body>
+</html>
